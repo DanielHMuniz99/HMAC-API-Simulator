@@ -1,61 +1,64 @@
 # HMAC API Simulator
 
-Pequeno projeto em Python e HTML para simular a geração de um JWT baseado em HMAC-SHA256, com uma interface simples e visual de portfólio.
+Projeto didático que gera um JWT assinado com HMAC-SHA256 a partir dos dados de uma requisição. A interface é feita em Vue.js e a API em Django.
 
-## O que é
+## Estrutura
 
-Este projeto permite preencher dados de uma requisição API (API key, método, endpoint, secret e body) e gerar um token JWT de forma visual e didática.
-
-## Funcionalidades
-
-- Interface simples em HTML/CSS
-- Geração de JWT no backend com Python
-- Fallback para geração local no navegador quando o endpoint do backend não está disponível
-- Estrutura organizada com arquivos separados para HTML, CSS e Python
-
-## Estrutura do projeto
-
-- `index.html` — página principal da interface
-- `styles.css` — estilos da aplicação
-- `hmac_simulator.py` — servidor Python que serve a página e expõe o endpoint de geração
+```text
+HMAC-API-Simulator/
+├── .venv/               # ambiente virtual Python local
+├── api/
+│   ├── config/          # configurações e rotas Django
+│   ├── signatures/      # API e geração do JWT
+│   └── manage.py
+├── app/                 # aplicação Vue.js
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
 ## Como executar
 
-### Opção 1: usando o servidor Python customizado
+É necessário ter Python 3.10 ou superior, Node.js (20.19+ ou 22.12+) e npm instalados.
+
+Na raiz do projeto, crie o ambiente virtual e instale as dependências Python:
 
 ```bash
-python3 hmac_simulator.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Depois abra no navegador:
-
-```text
-http://127.0.0.1:8000/
-```
-
-### Opção 2: usando o servidor estático do Python
+Se o ambiente virtual já existir, apenas ative-o e instale as dependências. Inicie o Django:
 
 ```bash
-python3 -m http.server 8005
+python api/manage.py runserver 127.0.0.1:8005
 ```
 
-Depois abra:
+Em outro terminal, na raiz do projeto, instale e inicie o Vue:
 
-```text
-http://127.0.0.1:8005/
+```bash
+cd app
+npm install
+npm run dev
 ```
+
+Abra **http://127.0.0.1:5174/**. O Vite encaminha as chamadas `/api` para o Django na porta 8005; mantenha os dois servidores em execução. Para parar cada servidor, pressione `Ctrl+C` no terminal correspondente.
+
+Se uma dessas portas estiver ocupada, altere a porta do Django também em `app/vite.config.js`. Para alterar a porta do Vue, ajuste o comando `dev` de `app/package.json` e as origens em `CSRF_TRUSTED_ORIGINS` em `api/config/settings.py`.
 
 ## Como usar
 
-1. Preencha os campos da seção "API Request".
-2. Clique em "Generate HMAC Signature".
-3. O resultado será mostrado na seção "Signature".
+Preencha os campos de API key, método, endpoint, secret e body e clique em **Generate HMAC Signature**. O JWT aparecerá na seção **Signature**. O projeto não envia uma requisição ao endpoint informado.
+
+Para executar os testes da API:
+
+```bash
+python api/manage.py test signatures
+```
 
 ## Observações
 
-- O projeto é uma demonstração simples para fins de estudo e portfólio.
-- O JWT gerado é um exemplo didático e não substitui uma implementação real de autenticação em produção.
-
-## Autor
-
-Daniel Muniz
+- Este projeto é uma demonstração para estudo e não deve ser usado em produção ou com credenciais reais.
+- O Django precisa estar em execução para gerar o JWT. Não há geração alternativa no navegador.
+- As configurações Django e o proxy Vite são destinados ao desenvolvimento local.
