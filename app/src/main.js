@@ -1,5 +1,18 @@
 import { createApp } from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
+import HomeView from './views/HomeView.vue'
+import HmacView from './views/HmacView.vue'
+import ApiKeyView from './views/ApiKeyView.vue'
 import './style.css'
 
-createApp(App).mount('#app')
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', component: HomeView },
+    { path: '/hmac-sha256', component: HmacView },
+    { path: '/autenticacao-api-key', component: ApiKeyView },
+  ],
+})
+
+createApp(App).use(router).mount('#app')

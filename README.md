@@ -49,12 +49,21 @@ Se uma dessas portas estiver ocupada, altere a porta do Django também em `app/v
 
 ## Como usar
 
-Preencha os campos de API key, método, endpoint, secret e body e clique em **Generate HMAC Signature**. O JWT aparecerá na seção **Signature**. O projeto não envia uma requisição ao endpoint informado.
+Na página inicial, selecione **HMAC-SHA256** no menu lateral. Preencha os campos de API key, método, endpoint, secret e body e clique em **Generate HMAC Signature**. O JWT aparecerá na seção **Signature**. O projeto não envia uma requisição ao endpoint informado.
+
+Na opção **API Key**, simule o envio por header personalizado, query string ou Bearer Token e copie a representação gerada. Essa simulação acontece somente no navegador e não envia a chave ou uma requisição ao endpoint. Evite usar chaves reais: elas ficam visíveis no resultado e podem ser copiadas para a área de transferência.
 
 Para executar os testes da API:
 
 ```bash
 python api/manage.py test signatures
+```
+
+Para executar os testes do simulador de API Key:
+
+```bash
+cd app
+npm test
 ```
 
 ## Observações
