@@ -49,6 +49,24 @@ class SignatureApiTests(SimpleTestCase):
         response = self.client.post("/api/generate", "{}", content_type="application/json")
         self.assertEqual(response.status_code, 403)
 
+    def test_accepts_local_vue_origins_and_rejects_untrusted_origin(self):
+        for origin, expected_status in (
+            ("http://127.0.0.1:5174", 200),
+            ("http://127.0.0.1:5175", 200),
+            ("http://localhost:5175", 200),
+            ("http://example.com:5175", 403),
+        ):
+            with self.subTest(origin=origin):
+                response = self.client.post(
+                    "/api/generate",
+                    "{}",
+                    content_type="application/json",
+                    HTTP_X_CSRFTOKEN=self.csrf_token,
+                    HTTP_ORIGIN=origin,
+                    HTTP_HOST="127.0.0.1:8009",
+                )
+                self.assertEqual(response.status_code, expected_status)
+
     def test_rejects_invalid_json_and_non_object(self):
         for body in ("{", "[]"):
             with self.subTest(body=body):

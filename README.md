@@ -45,7 +45,7 @@ npm run dev
 
 Abra **http://127.0.0.1:5174/**. O Vite encaminha as chamadas `/api` para o Django na porta 8005; mantenha os dois servidores em execução. Para parar cada servidor, pressione `Ctrl+C` no terminal correspondente.
 
-Se uma dessas portas estiver ocupada, altere a porta do Django também em `app/vite.config.js`. Para alterar a porta do Vue, ajuste o comando `dev` de `app/package.json` e as origens em `CSRF_TRUSTED_ORIGINS` em `api/config/settings.py`.
+Se a porta do Django estiver ocupada, escolha outra ao iniciar o servidor e atualize o destino do proxy em `app/vite.config.js`. Se a porta 5174 do Vue estiver ocupada, use `npm run dev -- --port 5175` dentro de `app` e acesse **http://127.0.0.1:5175/**. O Django permite essas duas portas locais; para usar outra porta do Vue, adicione a origem correspondente em `CSRF_TRUSTED_ORIGINS` em `api/config/settings.py`.
 
 ## Como usar
 
