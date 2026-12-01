@@ -4,6 +4,7 @@ import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import HmacView from './views/HmacView.vue'
 import ApiKeyView from './views/ApiKeyView.vue'
+import PasswordCheckView from './views/PasswordCheckView.vue'
 import './style.css'
 
 const router = createRouter({
@@ -12,6 +13,7 @@ const router = createRouter({
     { path: '/', component: HomeView },
     { path: '/hmac-sha256', component: HmacView },
     { path: '/autenticacao-api-key', component: ApiKeyView },
+    { path: '/verificar-senha', component: PasswordCheckView },
   ],
 })
 

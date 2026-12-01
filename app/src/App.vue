@@ -16,6 +16,7 @@ import { RouterLink, RouterView } from 'vue-router'
           <RouterLink to="/">Início</RouterLink>
           <RouterLink to="/hmac-sha256">HMAC-SHA256</RouterLink>
           <RouterLink to="/autenticacao-api-key">API Key</RouterLink>
+          <RouterLink to="/verificar-senha">Verificar senha vazada</RouterLink>
         </nav>
       </aside>
 

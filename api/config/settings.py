@@ -14,6 +14,7 @@ CSRF_TRUSTED_ORIGINS = [
 
 INSTALLED_APPS = [
     "signatures",
+    "passwords",
 ]
 
 MIDDLEWARE = [

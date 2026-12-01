@@ -445,6 +445,40 @@ textarea:focus-visible {
     color: #78531a;
 }
 
+.password-result {
+    padding: 18px;
+    border: 1px solid;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.password-result h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.password-result p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.password-result.is-exposed {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.password-result.is-not-found {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .signature {
     margin-top: 20px;
 }

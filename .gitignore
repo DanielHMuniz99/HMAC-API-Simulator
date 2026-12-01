@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 db.sqlite3
+api/password_rate_limit.sqlite3*
 .env
 node_modules/
 dist/
